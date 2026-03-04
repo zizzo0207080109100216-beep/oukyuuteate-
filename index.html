@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第５章 応急手当・心肺蘇生法・AED — プール監視員版</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap');
+
+:root{
+  --red:#e74c3c; --red-d:#c0392b;
+  --blue:#1565c0; --blue-l:#1e88e5; --blue-ll:#e3f2fd;
+  --teal:#00838f; --teal-l:#00acc1; --teal-ll:#e0f7fa;
+  --amber:#f9a825; --amber-l:#fdd835; --amber-ll:#fffde7;
+  --green:#2e7d32; --green-l:#43a047; --green-ll:#e8f5e9;
+  --navy:#0d1b2a; --navy-l:#1a2942;
+  --pool:#0277bd; --pool-l:#29b6f6; --pool-ll:#e1f5fe;
+  --bg:#f0f4f8;
+  --white:#fff;
+  --border:#cfd8dc;
+  --text:#1a1a2e;
+  --shadow:0 2px 12px rgba(0,0,0,.10);
+  --shadow-lg:0 6px 32px rgba(0,0,0,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans JP',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  font-size:15px;
+}
+
+/* ─ HEADER ─ */
+.site-header{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--pool) 100%);
+  color:#fff;
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 3px 20px rgba(0,0,0,.3);
+}
+.header-top{
+  background:var(--red);
+  text-align:center;
+  font-size:11px;font-weight:700;letter-spacing:2px;
+  padding:5px;text-transform:uppercase;
+}
+.header-inner{
+  max-width:1080px;margin:0 auto;
+  padding:14px 24px;
+  display:flex;align-items:center;gap:16px;
+}
+.header-icon{font-size:38px}
+.header-title h1{font-family:'Zen Kaku Gothic New',sans-serif;font-size:20px;font-weight:900;letter-spacing:.05em}
+.header-title p{font-size:11px;opacity:.75;letter-spacing:1px;margin-top:3px}
+
+/* ─ NAV TABS ─ */
+.nav-wrap{background:rgba(0,0,0,.25);overflow-x:auto;white-space:nowrap}
+.nav-inner{max-width:1080px;margin:0 auto;padding:0 16px;display:flex;gap:2px}
+.tab-btn{
+  display:inline-block;padding:11px 16px;
+  color:rgba(255,255,255,.7);cursor:pointer;
+  font-size:12.5px;font-weight:500;
+  border-bottom:3px solid transparent;
+  transition:all .2s;background:none;border-left:none;border-right:none;border-top:none;
+  font-family:inherit;white-space:nowrap;
+}
+.tab-btn:hover,.tab-btn.active{
+  color:#fff;border-bottom-color:var(--amber-l);
+  background:rgba(255,255,255,.07);
+}
+
+/* ─ CONTAINER ─ */
+.container{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+
+/* ─ SECTIONS ─ */
+.section{display:none;animation:fadeIn .3s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─ TYPOGRAPHY ─ */
+.sec-title{
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-size:22px;font-weight:900;
+  margin-bottom:20px;padding-bottom:12px;
+  border-bottom:3px solid var(--pool);
+  display:flex;align-items:center;gap:10px;
+}
+.sub-title{font-size:16px;font-weight:700;margin:22px 0 12px;color:var(--navy-l)}
+
+/* ─ HERO BANNERS ─ */
+.hero{
+  border-radius:16px;padding:32px 36px;margin-bottom:22px;
+  position:relative;overflow:hidden;color:#fff;
+}
+.hero-pool{background:linear-gradient(135deg,var(--navy) 0%,var(--pool) 100%)}
+.hero-red {background:linear-gradient(135deg,#7b0d0d 0%,var(--red) 100%)}
+.hero-green{background:linear-gradient(135deg,var(--green) 0%,#00695c 100%)}
+.hero h2{font-family:'Zen Kaku Gothic New',sans-serif;font-size:22px;font-weight:900;margin-bottom:8px}
+.hero p{font-size:13.5px;opacity:.9;line-height:1.6}
+.hero::after{content:'';position:absolute;right:-30px;top:-30px;width:180px;height:180px;background:rgba(255,255,255,.06);border-radius:50%}
+
+/* ─ CARDS ─ */
+.card{
+  background:#fff;border-radius:14px;padding:26px 30px;
+  margin-bottom:18px;box-shadow:var(--shadow);
+  border-left:5px solid var(--pool);
+}
+.card.red   {border-left-color:var(--red)}
+.card.green {border-left-color:var(--green)}
+.card.amber {border-left-color:var(--amber)}
+.card.teal  {border-left-color:var(--teal)}
+.card.navy  {border-left-color:var(--navy-l);background:var(--navy-l);color:#fff}
+.card-title{font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* ─ ALERT BOX ─ */
+.alert{border-radius:10px;padding:14px 18px;margin:14px 0;font-size:13.5px;display:flex;gap:12px;align-items:flex-start}
+.alert.danger {background:#fff5f5;border:1.5px solid #f5c6cb;color:#721c24}
+.alert.warning{background:#fffbf0;border:1.5px solid #ffe082;color:#5d4037}
+.alert.info   {background:var(--pool-ll);border:1.5px solid #81d4fa;color:#01579b}
+.alert.success{background:var(--green-ll);border:1.5px solid #a5d6a7;color:#1b5e20}
+.alert.pool   {background:var(--pool-ll);border:2px solid var(--pool);color:var(--pool)}
+.alert-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+
+/* ─ MEGA ALERT: プール溺水強調 ─ */
+.mega-alert{
+  background:linear-gradient(135deg,var(--pool) 0%,#01579b 100%);
+  color:#fff;border-radius:14px;padding:24px 28px;margin:18px 0;
+  box-shadow:0 4px 20px rgba(1,87,155,.3);
+}
+.mega-alert h3{font-size:18px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.mega-alert p{font-size:14px;line-height:1.7}
+.mega-alert .tag{display:inline-block;background:rgba(255,255,255,.25);border-radius:20px;padding:2px 12px;font-size:12px;font-weight:700;margin-right:4px;margin-bottom:4px}
+
+/* ─ STEP FLOW ─ */
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;align-items:flex-start;gap:14px;background:#f8fafc;border-radius:10px;padding:14px 18px;border:1px solid var(--border)}
+.step-num{
+  min-width:36px;height:36px;
+  background:var(--pool);color:#fff;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:15px;flex-shrink:0;font-family:'Zen Kaku Gothic New',sans-serif;
+}
+.step-num.red  {background:var(--red)}
+.step-num.green{background:var(--green)}
+.step-num.amber{background:var(--amber);color:#333}
+.step-num.teal {background:var(--teal)}
+.step-content h4{font-weight:700;margin-bottom:4px;font-size:14.5px}
+.step-content p {font-size:13px;color:#555}
+
+/* ─ GRIDS ─ */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+@media(max-width:680px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.mini{background:#fff;border-radius:10px;padding:18px;box-shadow:var(--shadow);text-align:center}
+.mini .icon{font-size:30px;margin-bottom:8px}
+.mini h4{font-size:13.5px;font-weight:700;margin-bottom:5px}
+.mini p{font-size:12px;color:#666}
+
+/* ─ TABLE ─ */
+.tbl-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--navy-l);color:#fff;padding:10px 14px;text-align:left;font-weight:600}
+td{padding:9px 14px;border-bottom:1px solid var(--border)}
+tr:nth-child(even) td{background:#f8f9fa}
+td.y{color:var(--green);font-weight:700}
+td.n{color:var(--red);font-weight:700}
+
+/* ─ HEART STOP 4 TYPES ─ */
+.hs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.hs-item{border-radius:10px;padding:18px;border:2px solid var(--border)}
+.hs-item.shock{border-color:var(--red);background:#fff5f5}
+.hs-item.noshock{border-color:var(--blue);background:var(--blue-ll)}
+.hs-badge{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;margin-bottom:10px}
+.hs-badge.s{background:var(--red);color:#fff}
+.hs-badge.ns{background:var(--blue);color:#fff}
+.hs-item h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.hs-item p{font-size:12.5px;color:#555;line-height:1.6}
+@media(max-width:600px){.hs-grid{grid-template-columns:1fr}}
+
+/* ─ BIG NUMBER ─ */
+.big-num{font-size:48px;font-weight:900;font-family:'Zen Kaku Gothic New',sans-serif;color:var(--red);line-height:1}
+.big-label{font-size:12px;color:#777;margin-top:4px}
+
+/* ─ TIMELINE ─ */
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:3px;background:var(--pool-l);border-radius:3px}
+.tl-item{position:relative;margin-bottom:20px}
+.tl-item::before{content:'';position:absolute;left:-24px;top:5px;width:14px;height:14px;background:var(--pool);border-radius:50%;border:3px solid var(--white)}
+.tl-time{font-size:11px;font-weight:700;color:var(--pool);letter-spacing:1px;margin-bottom:4px}
+.tl-body{background:#fff;border-radius:10px;padding:14px 18px;box-shadow:var(--shadow);border-left:3px solid var(--pool)}
+.tl-body h4{font-weight:700;font-size:14px;margin-bottom:4px}
+.tl-body p{font-size:12.5px;color:#555}
+
+/* ─ GUARD POINT ─ */
+.guard{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-l) 100%);
+  color:#fff;border-radius:12px;padding:18px 22px;margin:16px 0;font-size:13.5px;
+}
+.guard strong{color:var(--amber-l)}
+.guard-label{font-size:10px;letter-spacing:2px;font-weight:700;color:var(--amber-l);margin-bottom:8px}
+
+/* ─ POOL WARNING ─ */
+.pool-warn{
+  background:linear-gradient(135deg,#01579b 0%,var(--teal) 100%);
+  color:#fff;border-radius:14px;padding:22px 26px;margin:16px 0;
+}
+.pool-warn h3{font-size:16px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.pool-warn ul{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13.5px}
+.pool-warn li::before{content:'🌊 ';font-size:14px}
+
+/* ─ AED MAP EMBED ─ */
+.aed-map-section{background:#fff;border-radius:14px;padding:24px;box-shadow:var(--shadow);margin-bottom:18px}
+.aed-map-section h3{font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.map-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.map-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--pool);color:#fff;
+  padding:10px 20px;border-radius:8px;
+  font-size:13.5px;font-weight:700;text-decoration:none;
+  transition:background .2s;
+}
+.map-btn:hover{background:var(--blue)}
+.map-btn.sub{background:var(--teal)}
+.map-btn.sub:hover{background:var(--green)}
+.aed-facility-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.aed-facility-list li{
+  display:flex;align-items:center;gap:10px;
+  background:#f8fafc;border-radius:8px;padding:10px 14px;
+  font-size:13px;border-left:3px solid var(--pool);
+}
+.aed-facility-list li .ftype{font-size:10px;background:var(--pool-ll);color:var(--pool);border-radius:12px;padding:2px 8px;font-weight:700;white-space:nowrap;margin-left:auto}
+
+/* ─ CHECK / NG LIST ─ */
+.chk{list-style:none;display:flex;flex-direction:column;gap:8px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+.chk li::before{content:'✅';flex-shrink:0}
+.chk.ng li::before{content:'❌'}
+.chk.warn li::before{content:'⚠️'}
+
+/* ─ DETAILS / ACCORDION ─ */
+details{background:#fff;border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+summary{padding:15px 20px;font-weight:700;cursor:pointer;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:'▼';font-size:11px;color:#aaa}
+details[open] summary::after{content:'▲'}
+.det-body{padding:0 20px 20px;font-size:13.5px}
+
+/* ─ QUIZ ─ */
+.quiz-wrap{display:flex;flex-direction:column;gap:22px}
+.quiz-item{background:#fff;border-radius:12px;padding:22px 26px;box-shadow:var(--shadow)}
+.quiz-q{font-weight:700;font-size:14.5px;margin-bottom:12px;line-height:1.6}
+.quiz-q::before{content:'Q. ';color:var(--pool)}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.q-opt{padding:10px 16px;border-radius:8px;cursor:pointer;border:2px solid var(--border);font-size:13.5px;transition:all .2s;background:#f8fafc;text-align:left;font-family:inherit}
+.q-opt:hover{border-color:var(--pool);background:var(--pool-ll)}
+.q-opt.correct{background:var(--green-ll);border-color:var(--green);color:var(--green);font-weight:600}
+.q-opt.wrong  {background:#fff5f5;border-color:var(--red);color:var(--red-d)}
+.quiz-ans{display:none;margin-top:12px;padding:12px 16px;background:var(--green-ll);border-radius:8px;font-size:13px;color:var(--green);border:1px solid #a5d6a7}
+.quiz-ans.show{display:block}
+
+/* ─ PROGRESS BAR ─ */
+.survival-bar{margin:14px 0}
+.s-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.s-label{min-width:60px;font-size:12px;font-weight:700;color:#555}
+.s-track{flex:1;background:#f0f0f0;border-radius:4px;height:22px;overflow:hidden}
+.s-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:10px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease}
+
+/* ─ DIVIDER ─ */
+.divider{height:1px;background:var(--border);margin:22px 0}
+
+/* ─ FAB / SCROLL TOP ─ */
+#fab{
+  position:fixed;bottom:22px;right:22px;
+  width:46px;height:46px;
+  background:var(--pool);color:#fff;
+  border:none;border-radius:50%;
+  font-size:18px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(2,119,189,.4);
+  display:none;z-index:300;
+  align-items:center;justify-content:center;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">令和対応版 ▸ プール監視員 教育テキスト</div>
+  <div class="header-inner">
+    <div class="header-icon">🏊</div>
+    <div class="header-title">
+      <h1>第５章　応急手当・心肺蘇生法・AED</h1>
+      <p>救命の連鎖 / 溺水対応 / 心肺蘇生 / AED判断基準 / 杉並区AEDマップ<br>
+      <span style="background:var(--amber-l);color:#333;border-radius:10px;padding:2px 10px;font-size:10px;font-weight:700;margin-top:4px;display:inline-block">🆕 2025年JRC蘇生ガイドライン改訂反映版</span></p>
+    </div>
+  </div>
+  <div class="nav-wrap">
+    <div class="nav-inner">
+      <button class="tab-btn active" onclick="show('s1',this)">🚨 応急手当の重要性</button>
+      <button class="tab-btn" onclick="show('s2',this)">🌊 溺水の特徴と救助</button>
+      <button class="tab-btn" onclick="show('s3',this)">💓 心肺蘇生法（CPR）</button>
+      <button class="tab-btn" onclick="show('s4',this)">⚡ AEDの正しい判断</button>
+      <button class="tab-btn" onclick="show('s5',this)">📍 杉並区AEDマップ</button>
+      <button class="tab-btn" onclick="show('s6',this)">🩺 プール特有症状</button>
+      <button class="tab-btn" onclick="show('s7',this)">✅ 確認テスト</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ===================== S1: 応急手当の重要性 ===================== -->
+<section id="s1" class="section active">
+  <h2 class="sec-title">🚨 応急手当の重要性</h2>
+
+  <div class="hero hero-pool">
+    <h2>あなたの行動が命を救う</h2>
+    <p>救急車の全国平均到着時間は約9分（令和5年・消防庁）。その空白の時間をどう使うかが、傷病者の生死を左右します。特にプール監視員は <strong>救命の連鎖の最初の3つ</strong>を担う最重要プレイヤーです。</p>
+  </div>
+
+  <div class="g3">
+    <div class="mini"><div class="icon">❤️‍🔥</div><h4>① 救命</h4><p>生命を救うことが最優先。<strong>救命処置</strong>をまず行う。</p></div>
+    <div class="mini"><div class="icon">🛑</div><h4>② 悪化防止</h4><p>現在以上にけが・病気を悪化させない手当。</p></div>
+    <div class="mini"><div class="icon">😌</div><h4>③ 苦痛の軽減</h4><p>心身のダメージを和らげ、励ましの言葉をかける。</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⏱️ カーラーの救命曲線 — 時間と死亡率</div>
+    <div class="survival-bar">
+      <div class="s-row">
+        <div class="s-label">0分後</div>
+        <div class="s-track"><div class="s-fill" style="width:5%;background:#43a047">5%</div></div>
+      </div>
+      <div class="s-row">
+        <div class="s-label">1分後</div>
+        <div class="s-track"><div class="s-fill" style="width:10%;background:#66bb6a">10〜15%</div></div>
+      </div>
+      <div class="s-row">
+        <div class="s-label">3分後</div>
+        <div class="s-track"><div class="s-fill" style="width:50%;background:#fdd835;color:#333">死亡率 50%</div></div>
+      </div>
+      <div class="s-row">
+        <div class="s-label">7〜9分後</div>
+        <div class="s-track"><div class="s-fill" style="width:75%;background:#ef5350">救急車到着 75%超</div></div>
+      </div>
+      <div class="s-row">
+        <div class="s-label">10分後</div>
+        <div class="s-track"><div class="s-fill" style="width:95%;background:#b71c1c">ほぼ 100%</div></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#777;margin-top:8px">※心臓停止の場合。除細動は1分ごとに生存率が7〜10%低下。</p>
+  </div>
+
+  <div class="card teal">
+    <div class="card-title">🔗 救命の連鎖（Chain of Survival）</div>
+    <div class="steps">
+      <div class="step"><div class="step-num teal">1</div><div class="step-content"><h4>心停止の予防・早期認識</h4><p>異変を素早く発見する。プールでは常に目を離さない監視が第一歩。</p></div></div>
+      <div class="step"><div class="step-num teal">2</div><div class="step-content"><h4>早い119番通報</h4><p>意識なし確認後、即座に通報依頼。通報と同時にCPR開始。</p></div></div>
+      <div class="step"><div class="step-num teal">3</div><div class="step-content"><h4>早い心肺蘇生（CPR）</h4><p>胸骨圧迫＋（溺水なら）人工呼吸。<strong style="color:var(--red)">監視員が担う最重要の鎖。</strong></p></div></div>
+      <div class="step"><div class="step-num teal">4</div><div class="step-content"><h4>早い除細動（AED）</h4><p>AEDを装着し、機器の指示に従う。<strong>ただし溺水ではAEDより人工呼吸が先（後述）</strong>。</p></div></div>
+      <div class="step"><div class="step-num teal">5</div><div class="step-content"><h4>二次救命処置・集中治療</h4><p>救急隊・病院への引き継ぎ。情報を正確に伝える。</p></div></div>
+    </div>
+    <div class="alert info" style="margin-top:14px"><div class="alert-icon">ℹ️</div><div>どれか1つでも途切れれば救命効果は低下する。プール監視員は<strong>1〜4番の鎖</strong>を担っている。</div></div>
+  </div>
+</section>
+
+<!-- ===================== S2: 溺水の特徴と救助 ===================== -->
+<section id="s2" class="section">
+  <h2 class="sec-title">🌊 溺水の特徴と救助手順</h2>
+
+  <div class="mega-alert">
+    <h3>🏊 プール監視員の最重要知識</h3>
+    <p>溺水による心停止は<strong>「呼吸原性心停止」</strong>です。<br>
+    心臓病が原因の心停止（突然死）とは根本的にメカニズムが違います。<br><br>
+    <span class="tag">溺水の原因</span><span class="tag">低酸素</span><span class="tag">窒息</span>
+    → 肺に水が入り、酸素が全身に届かなくなる → 脳・心臓が酸素不足で停止<br><br>
+    だから<strong>「まず空気を届ける」人工呼吸が最優先</strong>。胸骨圧迫だけでは回復しにくい。</p>
+  </div>
+
+  <h3 class="sub-title">溺水のメカニズム（なぜ人工呼吸が最優先か）</h3>
+  <div class="card">
+    <div class="card-title">🫁 溺水 vs 突然死の心停止の違い</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>比較項目</th><th>溺水（呼吸原性心停止）</th><th>突然死（心原性心停止）</th></tr>
+        <tr><td><strong>主な原因</strong></td><td>水を吸い込んで酸素不足・窒息</td><td>心室細動・心筋梗塞など</td></tr>
+        <tr><td><strong>心停止の流れ</strong></td><td>呼吸停止 → 酸素枯渇 → 心停止</td><td>突然の心停止 → 呼吸停止</td></tr>
+        <tr><td><strong>肺の状態</strong></td><td>水が入り、酸素交換ができない</td><td>肺の機能は正常</td></tr>
+        <tr><td><strong>優先すべき処置</strong></td><td class="y">✅ 人工呼吸＋胸骨圧迫</td><td class="y">✅ 胸骨圧迫 → AED</td></tr>
+        <tr><td><strong>AEDの効果</strong></td><td>心室細動を伴う場合のみ有効（頻度は少ない）</td><td>心室細動・無脈性心室頻拍に有効</td></tr>
+        <tr><td><strong>子供の溺水</strong></td><td colspan="2">特に呼吸原性心停止の割合が高い → 人工呼吸がより重要</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="pool-warn">
+    <h3>⚠️ 溺水救助でAEDだけでは足りない理由</h3>
+    <ul>
+      <li>肺に水が入っている → 胸骨圧迫だけでは酸素が届かない</li>
+      <li>溺水で心停止した場合、心室細動（AEDが有効）よりも<strong>無酸素性心停止</strong>の割合が多い</li>
+      <li>人工呼吸なしの胸骨圧迫のみでは、溺水傷病者の救命率が著しく低下する</li>
+      <li>消防学校の事例：AEDのみ使用、人工呼吸器具がなかったケースで救命できなかった</li>
+      <li><strong>プールには必ず人工呼吸用マウスピース（フェイスシールド）を常備すること</strong></li>
+    </ul>
+  </div>
+
+  <h3 class="sub-title">溺水救助の手順（プール監視員版）</h3>
+  <div class="card green">
+    <div class="card-title">🏊 水中から救助後の対応フロー</div>
+    <div class="steps">
+      <div class="step"><div class="step-num green">1</div><div class="step-content"><h4>安全確認・水中救助</h4><p>二次事故防止を確認してから救助。プールサイドに引き上げる。頸椎損傷の可能性がある場合（飛び込み事故等）は頭部・頸部を固定しながら引き上げる。</p></div></div>
+      <div class="step"><div class="step-num green">2</div><div class="step-content"><h4>反応（意識）の確認</h4><p>肩を軽くたたきながら「大丈夫ですか！」と呼びかける。目を開ける・何らかの応答があれば意識あり。</p></div></div>
+      <div class="step"><div class="step-num red">3</div><div class="step-content"><h4>大声で応援要請 → 119番通報 ＋ AED手配</h4><p>「誰か来てください！〇〇番コースで溺水です！AEDを持ってきてください！」と名指しで依頼。一人の場合は自分でも119番通報。</p></div></div>
+      <div class="step"><div class="step-num red">4</div><div class="step-content"><h4>🫁 呼吸確認（10秒以内）</h4><p>胸・腹部の動きを観察。<strong>普段通りの呼吸がない</strong>、または<strong>死戦期呼吸（しゃくりあげるような途切れ途切れの呼吸）</strong>の場合は心停止と判断。</p></div></div>
+      <div class="step"><div class="step-num red">5</div><div class="step-content">
+        <h4>🌊 溺水：まず人工呼吸2回！（溺水専用フロー）</h4>
+        <p><strong style="color:var(--red)">溺水の場合は気道確保→人工呼吸2回を先に行う。</strong>肺の水分と酸素不足を補うことが最優先。その後、胸骨圧迫30回→人工呼吸2回のサイクル。</p>
+      </div></div>
+      <div class="step"><div class="step-num green">6</div><div class="step-content"><h4>胸骨圧迫30回 → 気道確保 → 人工呼吸2回（繰り返し）</h4><p>1〜2分ごとに交代。救急隊到着まで絶対に止めない。AEDが到着したら装着し指示に従う（人工呼吸も並行して続ける）。</p></div></div>
+    </div>
+  </div>
+
+  <div class="alert warning"><div class="alert-icon">⚠️</div><div>胃に水が逆流した場合（胃膨満）：顔を横に向けて水を排出し、気道を確保してから再開。ただし水を吐き出させるために無闇に腹部を圧迫してはいけない。</div></div>
+</section>
+
+<!-- ===================== S3: 心肺蘇生法（CPR） ===================== -->
+<section id="s3" class="section">
+  <h2 class="sec-title">💓 心肺蘇生法（CPR）詳細手順</h2>
+
+  <div class="hero hero-red">
+    <h2>迷わず・躊躇せず・今すぐ動く</h2>
+    <p>心停止から1分ごとに生存率は7〜10%下がります。あなたが動かなければ誰も助かりません。<br>やり方が100%完璧でなくても、やった方が助かる可能性が格段に上がります。</p>
+  </div>
+
+  <h3 class="sub-title">① 反応（意識）の確認</h3>
+  <div class="card">
+    <p>溺者の<strong>肩を軽くたたきながら耳元で大きな声</strong>をかける。目を開ける・応答・目的のある仕草があれば意識あり。</p>
+    <div class="alert warning" style="margin-top:12px"><div class="alert-icon">⚠️</div><div><strong>死戦期呼吸（アゴーナル呼吸）に注意！</strong><br>心停止直後にしゃくりあげるような途切れ途切れの呼吸が見られる。これを「呼吸あり」と誤判断しないこと。このような場合は心停止として対応する。</div></div>
+    <div class="alert danger" style="margin-top:8px"><div class="alert-icon">🔴</div><div>心停止直後に引きつるような動き（痙攣）が起こることもあるが、この場合も<strong>反応なし</strong>として判断する。</div></div>
+  </div>
+
+  <h3 class="sub-title">② 気道確保（頭部後屈あご先挙上法）</h3>
+  <div class="card blue">
+    <p style="margin-bottom:12px">反応がなければ<strong>まず気道確保</strong>。気道が開通していなければどんな人工呼吸も効果がない。</p>
+    <div class="steps">
+      <div class="step"><div class="step-num" style="background:var(--blue)">1</div><div class="step-content"><h4>額に手を置く</h4><p>傷病者の頭側にある手を額に置く。</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--blue)">2</div><div class="step-content"><h4>あご先を持ち上げる</h4><p>もう一方の手の人差し指と中指を<strong>あご先の骨の部分</strong>（軟部組織は圧迫しない）に当て、引き上げる。</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--blue)">3</div><div class="step-content"><h4>頭部を後方に傾ける</h4><p>額の手で後方に傾けると、舌根沈下が解除されて気道が開く。<strong>子どもは首が柔らかく傾けすぎない</strong>こと。</p></div></div>
+    </div>
+    <div class="alert info" style="margin-top:12px"><div class="alert-icon">ℹ️</div><div>気道閉塞の主原因：①意識不明による舌根沈下（いびきも症状の1つ）②気道異物（固形物・液状物）③外傷・アナフィラキシーなど</div></div>
+  </div>
+
+  <h3 class="sub-title">③ 人工呼吸（呼気吹き込み法）</h3>
+  <div class="card" style="border-left-color:var(--pool)">
+    <div class="card-title">🫁 口対口人工呼吸の手順</div>
+    <div class="alert pool" style="margin-bottom:14px"><div class="alert-icon">🌊</div><div><strong>溺水では人工呼吸が最優先。</strong>人工呼吸用マウスピース（一方向弁付きフェイスシールド）を必ず使用。感染防止の基本。</div></div>
+    <div class="steps">
+      <div class="step"><div class="step-num teal">1</div><div class="step-content"><h4>鼻をつまみ、口を密着</h4><p>気道確保を維持しながら、額を押さえる手の親指と人差し指で鼻をつまむ。自分の口を大きく開いて傷病者の口を覆うように密着。乳児は口と鼻を同時に覆う。</p></div></div>
+      <div class="step"><div class="step-num teal">2</div><div class="step-content"><h4>胸が上がるのがわかる程度に約1秒で吹き込む</h4><p>多すぎると胃に空気が入り（胃膨満）、嘔吐・誤嚥のリスクが高まる。子どもは特に吹き込み量を調節。</p></div></div>
+      <div class="step"><div class="step-num teal">3</div><div class="step-content"><h4>口を離し、自然に息を出させる → もう1回</h4><p>1回目で胸が上がらなかった場合は、頭部後屈をやり直してから2回目を試みる。2回目で胸が上がらなくても吹き込みは2回まで。胸骨圧迫開始まで10秒以上中断しない。</p></div></div>
+    </div>
+    <div class="g2" style="margin-top:16px">
+      <div style="background:#f0fff4;border-radius:10px;padding:14px">
+        <h4 style="color:var(--green);font-weight:700;margin-bottom:8px">✅ 人工呼吸の呼気に含まれる酸素</h4>
+        <p style="font-size:13px">空気中の酸素：<strong>約21%</strong><br>人の吐く息の酸素：<strong>約16〜18%</strong><br>→ 傷病者の生命維持に十分な酸素量。</p>
+      </div>
+      <div style="background:#fff5f5;border-radius:10px;padding:14px">
+        <h4 style="color:var(--red);font-weight:700;margin-bottom:8px">⚠️ 人工呼吸ができない場合</h4>
+        <p style="font-size:13px">何らかの事情で人工呼吸ができない場合も、<strong>胸骨圧迫のみでも効果がある</strong>。ただし溺水は人工呼吸が特に重要なため最大限努力すること。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">④ 胸骨圧迫（心臓マッサージ）</h3>
+
+  <!-- 2025年改訂バッジ -->
+  <div style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,#e74c3c,#c0392b);color:#fff;border-radius:20px;padding:5px 16px;font-size:12px;font-weight:700;margin-bottom:14px;letter-spacing:.5px;">
+    🆕 2025年 JRC蘇生ガイドライン改訂反映
+  </div>
+
+  <div class="card red">
+    <div class="card-title">❤️ 胸骨圧迫の正しい方法（令和7年版）</div>
+    <p style="margin-bottom:14px">心臓のポンプ機能を外から代行する。<strong>強く・速く・絶え間なく</strong>が三原則。</p>
+    <div class="g2">
+      <div>
+        <h4 style="font-weight:700;margin-bottom:10px">位置・深さ・速さ</h4>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>項目</th><th>成人</th><th>就学前(1〜6歳)</th><th>乳児(1歳未満)</th></tr>
+            <tr><td>圧迫位置</td><td>胸骨下半分（乳頭と乳頭の真ん中）</td><td>同左</td><td>乳頭連結線より指1本足側</td></tr>
+            <tr><td>深さ</td><td>少なくとも<strong>5cm</strong></td><td>胸の厚さの1/3</td><td>胸の厚さの1/3</td></tr>
+            <tr><td>速さ</td><td colspan="3">少なくとも<strong>100〜120回/分</strong></td></tr>
+            <tr><td>方法</td><td>両手重ね</td><td>片手 or 両手</td>
+              <td style="background:#fff3e0;font-weight:700">
+                <span style="color:#e65100">【2025年改訂】</span><br>
+                ① 片手の手根部<br>
+                ② 両手の親指で胸を包む<br>
+                <span style="color:var(--red);font-size:11px">❌ 指2本は非推奨（深さ不足）</span>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-weight:700;margin-bottom:10px">チェックポイント</h4>
+        <ul class="chk" style="gap:6px">
+          <li>圧迫と圧迫の間は胸が元に戻るまで完全に力を抜く</li>
+          <li>中断は最小限（10秒以内）に保つ</li>
+          <li>疲れてきたら1〜2分ごとに交代</li>
+          <li>交代した救助者は胸骨圧迫から再開</li>
+          <li>溺水では胸骨圧迫30回→人工呼吸2回を1サイクル</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 乳児圧迫詳細 -->
+    <div style="margin-top:18px;border-radius:12px;overflow:hidden;border:2px solid #e65100">
+      <div style="background:#e65100;color:#fff;padding:10px 16px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;">
+        🆕 2025年改訂：乳児（1歳未満）への胸骨圧迫法
+      </div>
+      <div style="background:#fff8f5;padding:16px">
+        <div class="g2" style="margin-bottom:0">
+          <div>
+            <div style="background:#e8f5e9;border-radius:8px;padding:12px;border-left:3px solid var(--green);margin-bottom:10px">
+              <strong style="color:var(--green);font-size:13px">✅ 推奨①：片手の手根部（手のひらのかかと）</strong>
+              <p style="font-size:12px;margin-top:5px;color:#444">片手で十分な深さまで押し下げられる場合。指で包み込むように安定させる。</p>
+            </div>
+            <div style="background:#e8f5e9;border-radius:8px;padding:12px;border-left:3px solid var(--green)">
+              <strong style="color:var(--green);font-size:13px">✅ 推奨②：両手の親指で圧迫（胸郭包み込み法）</strong>
+              <p style="font-size:12px;margin-top:5px;color:#444">両手で乳児の胸を包むように持ち、両親指で圧迫。救助者が2人以上いる場合に特に有効。</p>
+            </div>
+          </div>
+          <div>
+            <div style="background:#fff5f5;border-radius:8px;padding:12px;border-left:3px solid var(--red)">
+              <strong style="color:var(--red);font-size:13px">❌ 非推奨：2本指（人差し指と中指）</strong>
+              <p style="font-size:12px;margin-top:5px;color:#444">以前の標準手技だったが、2025年改訂で<strong>非推奨</strong>に変更。2本指では胸の厚さの1/3まで十分に押し下げられないことが多く、圧迫効果が不十分になるため。</p>
+            </div>
+            <div style="background:#fffde7;border-radius:8px;padding:10px;margin-top:10px;font-size:12px;color:#5d4037">
+              <strong>⚠️ プール業務における注意</strong><br>
+              乳幼児のプール事故は呼吸原性心停止がほとんど。乳児CPRは<strong>人工呼吸が特に重要</strong>。圧迫深さを必ず胸の厚さの1/3確保すること。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guard" style="margin-top:16px">
+      <div class="guard-label">🛡️ GUARD POINT</div>
+      CPRを繰り返すには体力が必要。疲れると圧迫が弱く（浅く）なるため効果が激減する。<strong>複数の監視員でローテーション</strong>することが生存率を高める。交代の掛け声とタイミングを事前に確認しておくこと。
+    </div>
+  </div>
+
+  <h3 class="sub-title">⑤ 胸骨圧迫30回 → 人工呼吸2回 サイクル</h3>
+  <div class="card">
+    <div class="card-title">🔄 CPRサイクルの継続</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>状況</th><th>対応</th></tr>
+        <tr><td>呼吸原性心停止（溺水）</td><td>人工呼吸2回先行 → 胸骨圧迫30回:人工呼吸2回繰り返し</td></tr>
+        <tr><td>心原性心停止（心臓病・突然死）</td><td>胸骨圧迫30回優先 → 人工呼吸2回 → AED</td></tr>
+        <tr><td>判断に迷う場合</td><td>胸骨圧迫を優先して開始</td></tr>
+        <tr><td>AED到着後</td><td>CPRを止めずにAEDを装着 → 解析中のみ停止 → ショック後すぐCPR再開</td></tr>
+        <tr><td>中止基準</td><td>①傷病者に呼吸・目的ある動きが現れた ②救急隊が引き継いだ</td></tr>
+      </table>
+    </div>
+  </div>
+  <h3 class="sub-title">⑥ 窒息への対応（2025年改訂：手順の順序が変わった）</h3>
+
+  <div style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,#e74c3c,#c0392b);color:#fff;border-radius:20px;padding:5px 16px;font-size:12px;font-weight:700;margin-bottom:14px;letter-spacing:.5px;">
+    🆕 2025年 JRC蘇生ガイドライン改訂反映
+  </div>
+
+  <div class="card" style="border-left-color:#e65100">
+    <div class="card-title">🚫 気道異物による窒息の対応フロー（令和7年版）</div>
+    <div class="alert warning" style="margin-bottom:16px"><div class="alert-icon">⚠️</div><div>プールでは吐き物・飲食物の誤嚥、水の吸い込みによる気道閉塞が起こりうる。<strong>意識がある窒息傷病者への初期対応</strong>を正しく覚えること。</div></div>
+
+    <!-- Before/After比較 -->
+    <div class="g2" style="margin-bottom:16px">
+      <div style="background:#fff5f5;border-radius:10px;padding:14px;border:2px solid var(--red)">
+        <h4 style="color:var(--red);font-weight:700;margin-bottom:8px;font-size:13px">❌ 以前の手順</h4>
+        <p style="font-size:12.5px;color:#555">腹部突き上げ法（ハイムリック法）が有名で、まず腹部突き上げを行うイメージが強かった。</p>
+      </div>
+      <div style="background:#e8f5e9;border-radius:10px;padding:14px;border:2px solid var(--green)">
+        <h4 style="color:var(--green);font-weight:700;margin-bottom:8px;font-size:13px">✅ 2025年の正しい順序</h4>
+        <p style="font-size:12.5px;color:#444"><strong>背部叩打5回 → 腹部突き上げ5回</strong>を繰り返す。<br>
+        背部叩打の方が成功率が高く損傷が少ないというデータに基づく改訂。</p>
+      </div>
+    </div>
+
+    <!-- ステップ -->
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" style="background:#e65100">1</div>
+        <div class="step-content">
+          <h4>異物が詰まっていることを確認・声かけ</h4>
+          <p>「喉に何か詰まりましたか？」と確認。傷病者が咳ができる場合は<strong>強く咳をするよう促す</strong>（自力排出が最善）。声が出ない・呼吸できない場合は即座に次のステップへ。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:#e65100">2</div>
+        <div class="step-content">
+          <h4>🆕 背部叩打（はいぶこうだ）5回 ← 最初に行う！</h4>
+          <p>傷病者の後ろに立ち、上体を前傾させる。<strong>手のひらの付け根（手根部）で背中の中央（肩甲骨の間）を5回力強く叩く</strong>。1回ごとに異物が出たか確認。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background:#bf360c">3</div>
+        <div class="step-content">
+          <h4>腹部突き上げ（ハイムリック法）5回</h4>
+          <p>傷病者の後ろから両腕を回し、一方の手で握り拳を作り、もう一方の手で握り拳を包む。<strong>へその上・みぞおちの下</strong>に拳を当て、斜め上方向に5回素早く力強く突き上げる。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num green">4</div>
+        <div class="step-content">
+          <h4>背部叩打5回 → 腹部突き上げ5回 を繰り返す</h4>
+          <p>異物が除去されるか、傷病者の意識がなくなるまで繰り返す。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num red">5</div>
+        <div class="step-content">
+          <h4>意識を失った場合 → CPR開始 + 119番</h4>
+          <p>傷病者が倒れたら安全に横たえ、CPRを開始。胸骨圧迫のたびに口の中を見て異物が見えたら取り除く（見えない場合は盲目的に指を入れない）。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 特殊ケース -->
+    <div style="margin-top:16px;border-radius:10px;overflow:hidden;border:1.5px solid var(--border)">
+      <div style="background:var(--navy-l);color:#fff;padding:10px 16px;font-size:13px;font-weight:700">⚠️ 腹部突き上げができない・してはいけない場合</div>
+      <div style="background:#f8fafc;padding:14px 16px">
+        <div class="g2" style="margin:0">
+          <div>
+            <h4 style="font-size:13px;font-weight:700;margin-bottom:6px;color:#b71c1c">❌ 腹部突き上げ禁止</h4>
+            <ul class="chk ng" style="gap:4px">
+              <li style="font-size:12.5px">乳児（1歳未満）→ 背部叩打のみ</li>
+              <li style="font-size:12.5px">妊婦・著しく肥満の方</li>
+              <li style="font-size:12.5px">傷病者が意識を失った後</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--pool)">🍼 乳児（1歳未満）の窒息対応</h4>
+            <p style="font-size:12.5px;color:#555">①腕に乳児をうつ伏せに乗せ頭を低くする<br>②手根部で背中（肩甲骨の間）を5回叩く<br>③仰向けにして胸骨圧迫部位を5回押す<br>④これを繰り返す（腹部突き上げはしない）</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;background:#e8f4fd;border-radius:8px;padding:12px;font-size:13px">
+      📺 参考：<strong>日本蘇生協議会（JRC）2025年ガイドライン動画解説</strong><br>
+      <a href="https://www.youtube.com/watch?v=sXfX0AV_82Q" target="_blank" style="color:var(--pool);font-weight:700;text-decoration:none">▶ YouTube: 窒息の対応（2025年改訂版）を見る</a>
+    </div>
+  </div>
+
+  <!-- 放課後カルテ参考映像カード -->
+  <div style="margin-top:20px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:2px solid var(--red)">
+    <div style="background:linear-gradient(90deg,var(--red) 0%,#c0392b 100%);color:#fff;padding:12px 18px;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px">
+      🎬 参考映像：ドラマで学ぶAED・CPR
+    </div>
+    <div style="padding:16px">
+      <p style="font-size:13.5px;color:#444;margin-bottom:14px">
+        日本テレビドラマ<strong>「放課後カルテ」</strong>のAED使用シーンは、一般向けに分かりやすく描かれており、AEDの装着タイミング・CPRとの連携をイメージするのに最適な参考映像です。Netflixで視聴できます。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+        <a href="https://youtu.be/H01F7DLP1ug" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#e50914;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none">▶ Netflix：放課後カルテ</a>
+        <a href="https://www.youtube.com/watch?v=4mtGj914shk" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--pool);color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none">▶ G2025 BLS解説動画（YouTube）</a>
+      </div>
+      <div class="alert warning"><div class="alert-icon">⚠️</div><div>参考映像はあくまで視覚的理解のため。実際の救命処置はJRC G2025ガイドラインに従ってください。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== S4: AEDの正しい判断 ===================== -->
+<section id="s4" class="section">
+  <h2 class="sec-title">⚡ AEDの正しい判断基準</h2>
+
+  <div class="hero hero-pool">
+    <h2>AEDは「胸骨圧迫されている人」に使う</h2>
+    <p>一言で言えば、<strong>心臓マッサージが必要な人 ＝ AEDも必要な人</strong>。<br>
+    操作は音声メッセージに従うだけで簡単。難しいのは「装着するかどうかの判断」。<br>
+    <strong>「胸骨圧迫をしている（心停止の）人」にAEDをつけるのが正解。</strong></p>
+  </div>
+
+  <h3 class="sub-title">心停止の4種類とAEDの適応</h3>
+  <div class="hs-grid">
+    <div class="hs-item shock">
+      <div class="hs-badge s">⚡ AED有効</div>
+      <h4>心室細動（VF）</h4>
+      <p>心臓が無秩序に震えている状態。ポンプ機能ゼロ。<strong>AED（電気ショック）が最も有効</strong>。放置すると心静止になり電気ショックも効かなくなる。</p>
+    </div>
+    <div class="hs-item shock">
+      <div class="hs-badge s">⚡ AED有効</div>
+      <h4>無脈性心室頻拍（VT）</h4>
+      <p>心室が非常に速く動く空回り状態。ポンプ機能が著しく低下し脈が触れない。<strong>AED（電気ショック）が有効</strong>。心室細動に移行しやすい。</p>
+    </div>
+    <div class="hs-item noshock">
+      <div class="hs-badge ns">🔵 AED無効 CPRのみ</div>
+      <h4>無脈性電気活動（PEA）</h4>
+      <p>電気的活動はあるが心臓のポンプ機能がない。AEDで解析しても「ショック不要」と判断される。<strong>CPR（胸骨圧迫）を継続</strong>。溺水・低酸素が原因のことが多い。</p>
+    </div>
+    <div class="hs-item noshock">
+      <div class="hs-badge ns">🔵 AED無効 CPRのみ</div>
+      <h4>心静止（Asystole）</h4>
+      <p>電気的活動も心臓の動きも完全に停止。AEDでも「ショック不要」と判断。<strong>CPRを継続</strong>。心室細動を放置した末期状態でもある。</p>
+    </div>
+  </div>
+
+  <div class="alert warning"><div class="alert-icon">⚠️</div><div><strong>重要！</strong>溺水ではPEA・心静止の割合が多く、最初から「ショックが必要です」と言われる可能性は比較的少ない。だからこそ溺水では人工呼吸＋胸骨圧迫のCPRが最重要。AEDは補助的役割。</div></div>
+
+  <div class="card">
+    <div class="card-title">📋 AED使用の判断フロー</div>
+    <div style="background:#f0f4f8;border-radius:12px;padding:20px;margin-bottom:14px">
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+        <div style="background:var(--green-ll);border-radius:8px;padding:12px;border-left:4px solid var(--green)">
+          <strong>❓ AEDを使うべき人とは？</strong><br>
+          → <strong>意識なし ＋ 普段通りの呼吸なし</strong> ＝ 心停止と判断 → CPR開始 → AED装着
+        </div>
+        <div style="background:#fff5f5;border-radius:8px;padding:12px;border-left:4px solid var(--red)">
+          <strong>❌ AEDを使ってはいけない人</strong><br>
+          → 意識あり / 普段通りの呼吸あり / 脈あり（CPR不要な人）
+        </div>
+        <div style="background:var(--amber-ll);border-radius:8px;padding:12px;border-left:4px solid var(--amber)">
+          <strong>💡 判断に迷ったら</strong><br>
+          → AEDは除細動が不要な場合は自動的に「ショック不要」と判定し通電しない。<strong>安全設計なので迷わず装着してよい。</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">AEDの操作手順（音声メッセージに従うだけ）</h3>
+
+  <!-- G2025気道確保の変更点 -->
+  <div style="margin-bottom:18px;border-radius:14px;overflow:hidden;border:2px solid #e65100">
+    <div style="background:#e65100;color:#fff;padding:12px 18px;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px">
+      🆕 G2025（2025年ガイドライン）：気道確保の考え方が変わった
+    </div>
+    <div style="background:#fff8f5;padding:18px">
+      <div class="g2" style="margin-bottom:14px">
+        <div style="background:#fff5f5;border-radius:8px;padding:14px;border:2px solid var(--red)">
+          <h4 style="color:var(--red);font-size:13px;font-weight:700;margin-bottom:8px">❌ 旧来の手順（G2015以前）</h4>
+          <p style="font-size:12.5px;color:#555">人工呼吸のたびに気道確保（頭部後屈あご先挙上）を維持し続ける。圧迫中も頭を後屈させたままにするイメージ。</p>
+        </div>
+        <div style="background:#e8f5e9;border-radius:8px;padding:14px;border:2px solid var(--green)">
+          <h4 style="color:var(--green);font-size:13px;font-weight:700;margin-bottom:8px">✅ G2025の新しい考え方</h4>
+          <p style="font-size:12.5px;color:#444"><strong>人工呼吸で送気するとき以外は気道確保をしない</strong>。送気していない間は頭部後屈を解除する。BVM（バッグマスク）訓練でも同様。2人CPRでは圧迫約20回でマスクを当てて気道確保の準備を始め、30回完了後すぐ送気できる体制をとる。</p>
+        </div>
+      </div>
+      <div style="background:#fffde7;border-radius:8px;padding:12px;border-left:3px solid var(--amber);font-size:13px">
+        <strong>💡 なぜ変わったのか？</strong><br>
+        気道確保を維持し続けると胸骨圧迫の中断時間が延びる可能性がある。<strong>圧迫の質と中断最小化を優先するために、気道確保は「送気する瞬間だけ」行う</strong>考え方に整理された。2人CPRではより役割分担が明確になる。
+      </div>
+    </div>
+  </div>
+
+  <!-- 動画2本 -->
+  <div style="margin-bottom:20px">
+    <h3 class="sub-title" style="margin-top:0">🎬 参考動画（BLS・CPR最新版）</h3>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <a href="https://www.youtube.com/watch?v=4mtGj914shk" target="_blank"
+         style="display:flex;align-items:center;gap:16px;background:#fff;border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);text-decoration:none;color:var(--text);border:1.5px solid var(--border)">
+        <div style="width:48px;height:48px;background:#ff0000;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px">▶</div>
+        <div>
+          <p style="font-size:13.5px;font-weight:700;color:var(--navy-l);margin-bottom:3px">G2025 BLSプロバイダーコース</p>
+          <p style="font-size:12px;color:#666">新ガイドラインに基づくCPR・AED操作の映像教材。気道確保タイミングの変更点を確認。</p>
+          <p style="font-size:11px;color:#ff0000;margin-top:4px;font-weight:700">▶ YouTube で視聴する →</p>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=sXfX0AV_82Q" target="_blank"
+         style="display:flex;align-items:center;gap:16px;background:#fff;border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);text-decoration:none;color:var(--text);border:1.5px solid var(--border)">
+        <div style="width:48px;height:48px;background:#ff0000;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px">▶</div>
+        <div>
+          <p style="font-size:13.5px;font-weight:700;color:var(--navy-l);margin-bottom:3px">窒息対応・BLS横浜解説</p>
+          <p style="font-size:12px;color:#666">AEDだけで人工呼吸器具がなかったケース解説。窒息手順2025年改訂の実演。プール監視員必見。</p>
+          <p style="font-size:11px;color:#ff0000;margin-top:4px;font-weight:700">▶ YouTube で視聴する →</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- AED種類 -->
+  <div style="margin-bottom:20px">
+    <h3 class="sub-title" style="margin-top:0">🔶 AEDの種類とメーカー一覧</h3>
+    <div class="alert info" style="margin-bottom:14px"><div class="alert-icon">💡</div><div>どのメーカーでも<strong>音声メッセージの手順は同じ</strong>。操作方法を覚えるより「どこにあるか」を覚えることが最優先。業務で最も目にするのは<strong>日本光電工業（オレンジ）</strong>。</div></div>
+
+    <!-- 日本光電を最初に大きく表示 -->
+    <div style="background:linear-gradient(135deg,#e65100 0%,#f4511e 100%);border-radius:14px;padding:20px 24px;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div style="font-size:48px">🔶</div>
+      <div>
+        <div style="font-size:10px;letter-spacing:2px;font-weight:700;opacity:.8;margin-bottom:4px">★ 業務で最も目にするAED</div>
+        <h3 style="font-size:20px;font-weight:900;margin-bottom:6px">日本光電工業（Nihon Kohden）</h3>
+        <p style="font-size:13px;opacity:.9">製品名：<strong>カルジオライフ AED-3100 / AED-2150 / AED-3200シリーズ</strong><br>
+        特徴：鮮やかなオレンジ色で視認性抜群。「フタを開けるだけで電源ON」の機種が多い。音声・図解ガイドで迷わず操作できる。学校・公共施設・スポーツ施設に多く設置。</p>
+      </div>
+    </div>
+
+    <!-- メーカー詳細カード：AEDジャー（小野塚健一郎 inoti-aed.com）の情報に基づく -->
+    <div style="background:#fffde7;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#5d4037;border-left:3px solid var(--amber)">
+      📖 出典：<strong>AEDガイド（除細動戦隊AEDジャー）</strong> inoti-aed.com ／ 小野塚 健一郎 氏
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+
+      <!-- 日本光電 -->
+      <div style="background:#fff;border-radius:10px;border:2px solid #e65100;overflow:hidden">
+        <div style="background:#e65100;color:#fff;padding:8px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px">
+          🔶 日本光電工業（Nihon Kohden） ／ カルジオライフ AED-3100・AED-2150・AED-3200
+        </div>
+        <div style="padding:12px 14px;font-size:12.5px;color:#444;line-height:1.7">
+          日本唯一の国産AEDメーカー。救急車・ポンプ車用除細動器も製造しており、<strong>AEDの電極パッドを救急車搭載型除細動器とコネクタ共通化</strong>。AEDで貼ったパッドをそのまま救急車でも使用でき、迅速な救急搬送をサポート。フタを開けると自動電源ON。開いた瞬間から1分間100回の胸骨圧迫リズム音が鳴り始め、CPRを適切なペースで誘導。AED-3100は日本版救急蘇生ガイドライン策定小委員会が推奨の文言で音声ガイド。IP66防塵・防水性能。液晶画面付モデル（AED-2150）はイラスト＋文字表示で耳が聞こえない場合も対応。無償の遠隔監視端末（5年間）付属。
+        </div>
+      </div>
+
+      <!-- ZOLL -->
+      <div style="background:#fff;border-radius:10px;border:2px solid #2e7d32;overflow:hidden">
+        <div style="background:#2e7d32;color:#fff;padding:8px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px">
+          🟢 旭化成ゾールメディカル（ZOLL） ／ ZOLL AED Plus・AED 3
+        </div>
+        <div style="padding:12px 14px;font-size:12.5px;color:#444;line-height:1.7">
+          米国ZOLL社製を<strong>旭化成ゾールメディカル株式会社</strong>が国内輸入・販売（2013年〜）。最大の特徴は<strong>リアルタイムCPRフィードバック機能（胸骨圧迫ヘルプ機能）</strong>で、圧迫の深さ・速さを画面と音声でリアルタイムに指示。一体型の成人用パッド（ワンピースパッド）で装着しやすい設計。CPRの質を高めることを重視した設計。
+        </div>
+      </div>
+
+      <!-- オムロン -->
+      <div style="background:#fff;border-radius:10px;border:2px solid #1565c0;overflow:hidden">
+        <div style="background:#1565c0;color:#fff;padding:8px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px">
+          🔵 オムロンヘルスケア ／ レスキューハート HDF-3500
+        </div>
+        <div style="padding:12px 14px;font-size:12.5px;color:#444;line-height:1.7">
+          オムロンが目指したのは<strong>「初めてでも正しく使えるAED」</strong>。米国カーディアックサイエンス（CSC）社と2011年に独占販売契約を締結し国内販売。大手ヘルスケアメーカーの視点で設計されたわかりやすい操作性が特徴。国内最高水準のIP56防塵・防水性能。−5℃でも使用可能な耐寒設計。
+        </div>
+      </div>
+
+      <!-- フィリップス -->
+      <div style="background:#fff;border-radius:10px;border:2px solid #c62828;overflow:hidden">
+        <div style="background:#c62828;color:#fff;padding:8px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px">
+          🔴 フィリップス（Philips） ／ ハートスタート HS1・FRx ※国内新規販売終了
+        </div>
+        <div style="padding:12px 14px;font-size:12.5px;color:#444;line-height:1.7">
+          世界的なシェアを誇ったAEDメーカー。<strong>2019年3月31日に国内総販売店レールダルメディカルジャパン株式会社がフィリップス製品の販売を終了。</strong>ただし既設置品は引き続き稼働中のものが多く、現場で目にする機会はある。HS1は軽量コンパクト、FRxはCPRフィードバック機能付きのプロ向けモデル。
+        </div>
+      </div>
+
+      <!-- CU・iPAD -->
+      <div style="background:#fff;border-radius:10px;border:2px solid #37474f;overflow:hidden">
+        <div style="background:#fff;color:#37474f;padding:8px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;border-bottom:2px solid #37474f">
+          ⬜ 株式会社CU ／ iPAD NF1200・SP1
+        </div>
+        <div style="padding:12px 14px;font-size:12.5px;color:#444;line-height:1.7">
+          <strong>価格に優れた普及モデル</strong>として知られるAED。シンプルな設計で分かりやすく使いやすい。iPAD NF1200は機能が多くて複雑なものが苦手な方にも向いた設計。電極パッドがプリコネクト型で装着ミスを防ぐ。
+        </div>
+      </div>
+
+    </div>
+
+    <div style="background:#e8f4fd;border-radius:10px;padding:14px;font-size:13px;border-left:3px solid var(--pool)">
+      💡 <strong>どのメーカーでも操作手順は同じ</strong>：①電源ON → ②パッドを貼る → ③解析・全員離れる → ④指示に従う。音声メッセージに従うだけ。機種より「どこにあるか」を把握することが最優先。
+    </div>
+  </div>
+
+  <div class="card amber">
+    <div class="card-title">⚡ AED操作4ステップ</div>
+    <div class="steps">
+      <div class="step"><div class="step-num amber">1</div><div class="step-content"><h4>電源を入れる（フタを開けるor電源ボタン）</h4><p>音声メッセージが流れ始める。まず電源が最優先！収納BOXを開けると警報ブザーが鳴るが気にしない。</p></div></div>
+      <div class="step"><div class="step-num amber">2</div><div class="step-content">
+        <h4>電極パッドを貼る <span style="background:#e65100;color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:6px">2025年改訂</span></h4>
+        <p>肌に密着させる。金属・アクセサリーを除去。汗・水分（濡れたプールサイドは特に注意）を拭き取る。心臓ペースメーカーのこぶ（出っ張り）を避ける。</p>
+        <div style="margin-top:10px;background:#fce4ec;border-radius:8px;padding:12px;border-left:3px solid #e91e63">
+          <strong style="color:#880e4f;font-size:13px">👙 女性へのパッドの貼り方（2025年改訂）</strong>
+          <p style="font-size:12.5px;margin-top:6px;color:#444">
+            以前：胸部をしっかり露出させてからパッドを貼る。<br>
+            <strong style="color:#e91e63">2025年：ブラジャーを外さず、ずらしてパッドを貼る</strong>ことが妥当とされました。<br>
+            理由：女性への除細動実施率が低いというデータがあり、露出への抵抗感を減らして除細動を躊躇なく実施するための改訂です。<br>
+            <span style="color:#b71c1c;font-weight:700">⚠️ ワイヤー入りのブラジャーの場合はパッドの真下からずらすこと。ワイヤーがある位置にパッドを貼ると電気が流れにくくなる場合がある。</span>
+          </p>
+        </div>
+      </div></div>
+      <div class="step"><div class="step-num amber">3</div><div class="step-content"><h4>コネクタ接続 → 解析開始 → 全員離れる</h4><p>「離れてください」の音声 → 患者に誰も触れない！（触れると心電図解析が誤る）</p></div></div>
+      <div class="step"><div class="step-num amber">4</div><div class="step-content"><h4>指示に従いショック / CPR再開</h4><p>「ショックが必要です」→ 患者から50cm以上離れてからボタンを押す。「ショックは不要です」→ 直ちにCPR再開。<strong>いずれの場合もショック後すぐCPRを再開する。</strong></p></div></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left-color:var(--pool)">
+    <div class="card-title">🌊 プールでのAED使用注意点</div>
+    <ul class="chk warn">
+      <li>傷病者を水から完全に引き上げてから使用（水中では使用不可）</li>
+      <li>胸・体が濡れている場合は拭き取ってからパッドを貼る</li>
+      <li>濡れた地面・プールサイドで使用する場合は感電リスクに注意</li>
+      <li>AED解析・ショック中は全員が傷病者と水から離れる</li>
+      <li>AED使用後もCPR（特に人工呼吸）を継続する</li>
+    </ul>
+  </div>
+
+  <h3 class="sub-title">非医療従事者によるAED使用の法的根拠</h3>
+  <details>
+    <summary>⚖️ AED使用と医師法（クリックして確認）</summary>
+    <div class="det-body">
+      <p style="margin-bottom:12px">平成16年7月1日・厚生労働省医政局長通知により、以下の条件を満たす場合は<strong>医師法違反にならない</strong>と明示されました。</p>
+      <ul class="chk">
+        <li>医師等を探す努力をしても見つからない等、医師等による速やかな対応が困難であること</li>
+        <li>使用者が対象者の意識・呼吸がないことを確認していること</li>
+        <li>使用者がAED使用に必要な講習を受けていること</li>
+        <li>使用されるAEDが薬事法上の承認を得ていること</li>
+      </ul>
+      <p style="margin-top:12px;font-size:13px;color:#777">一般市民が救命現場で使用する場合は「反復継続性がない」として医師法違反にはならない。プール監視員は業務上AEDを使用する立場なので、事前の講習受講が特に重要。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ===================== S5: 杉並区AEDマップ ===================== -->
+<section id="s5" class="section">
+  <h2 class="sec-title">📍 杉並区AED設置場所の確認方法</h2>
+
+  <div class="alert info"><div class="alert-icon">📱</div><div>AEDは心停止から<strong>5分以内に使用</strong>（往復2分以内・直線距離150m以内）が目安。事前に最寄りAEDの場所を把握しておくことが鍵です。</div></div>
+
+  <div class="aed-map-section">
+    <h3>🗺️ 杉並区公式AEDマップ（すぎナビ）</h3>
+    <p style="font-size:13.5px;color:#555;margin-bottom:12px">杉並区は「すぎナビ（電子地図サービス）」でAEDマップを公開しています。区内の全AED設置場所（令和7年4月1日時点）が確認できます。</p>
+    <div class="map-links">
+      <a class="map-btn" href="https://www2.wagmap.jp/suginami-sp/MapPage?dtp=22&flgInit=1&vpc=0/1000" target="_blank">🗺️ すぎナビ AEDマップ を開く</a>
+      <a class="map-btn sub" href="https://www.city.suginami.tokyo.jp/s045/1474.html" target="_blank">🏛️ 杉並区公式ページ</a>
+      <a class="map-btn sub" href="https://www.qqzaidanmap.jp/" target="_blank">🌐 日本救急医療財団 全国AEDマップ</a>
+    </div>
+    <p style="font-size:12px;color:#999;margin-top:10px">📥 CSV一覧：杉並区公式ページより「AED設置箇所一覧（CSV）」をダウンロード可能</p>
+  </div>
+
+  <h3 class="sub-title">杉並区の主なAED設置施設カテゴリ</h3>
+  <ul class="aed-facility-list">
+    <li>🏊 区立体育施設（プール・体育館・スポーツセンター） <span class="ftype">運動施設</span></li>
+    <li>🏫 区立学校・公民館・地域区民センター <span class="ftype">公共施設</span></li>
+    <li>🏥 杉並保健所・区役所・区民事務所 <span class="ftype">行政施設</span></li>
+    <li>♿ 障害者施設・高齢者施設 <span class="ftype">福祉施設</span></li>
+    <li>🚒 杉並消防署・荻窪消防署（各出張所） <span class="ftype">消防</span></li>
+    <li>🚉 JR阿佐ヶ谷駅・荻窪駅・西荻窪駅・高円寺駅 <span class="ftype">交通機関</span></li>
+    <li>🏬 イトーヨーカドー荻窪店・ルミネ荻窪 等 大型商業施設 <span class="ftype">商業施設</span></li>
+    <li>🌳 和田堀公園・馬橋公園・善福寺公園 等 大型公園（管理棟） <span class="ftype">公園</span></li>
+  </ul>
+
+  <div class="card teal">
+    <div class="card-title">📲 スマホでのAED検索方法（緊急時）</div>
+    <div class="g2">
+      <div>
+        <h4 style="font-weight:700;margin-bottom:8px">① すぎナビ（杉並区公式）</h4>
+        <ul class="chk">
+          <li>Webブラウザで開くだけ（アプリ不要）</li>
+          <li>「AEDマップ」を選択して現在地から検索</li>
+          <li>区が管理する正確な情報</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-weight:700;margin-bottom:8px">② AED N@VI アプリ</h4>
+        <ul class="chk">
+          <li>iOS・Android 無料アプリ</li>
+          <li>現在地からGPSで最寄りAEDを即検索</li>
+          <li>事前にダウンロードしておくこと</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎫 AEDの貸出・訓練用AED</div>
+    <p style="margin-bottom:10px">杉並区では訓練用AED等の<strong>貸出制度</strong>があります。</p>
+    <ul class="chk">
+      <li>貸出申請：杉並保健所 健康推進課 医療連携担当<br>📞 <strong>03-3391-1355</strong>（〒167-0051 杉並区荻窪5-20-1）</li>
+      <li>申請書：杉並区公式HPよりPDF・Excelで取得可能</li>
+      <li>訓練・防災訓練等での活用を推奨</li>
+    </ul>
+  </div>
+
+  <div class="guard">
+    <div class="guard-label">🛡️ プール監視員 GUARD POINT</div>
+    勤務前に必ず確認：<br>
+    ① プール施設内のAED設置場所（何個あるか・どこにあるか）<br>
+    ② 最寄りのAEDまでの所要時間（走って何秒か）<br>
+    ③ <strong>人工呼吸用マウスピース（フェイスシールド）の場所</strong>→ 溺水救助では必須<br>
+    ④ 119番通報時に伝える施設の住所・目標物<br>
+    ⑤ 他の監視員・スタッフとのAED・CPR役割分担を事前に確認
+  </div>
+</section>
+
+<!-- ===================== S6: プール特有症状 ===================== -->
+<section id="s6" class="section">
+  <h2 class="sec-title">🩺 プール特有の症状と応急手当</h2>
+
+  <details open>
+    <summary>🌊 溺水（最重要）— メカニズムと応急手当</summary>
+    <div class="det-body">
+      <div class="pool-warn" style="margin-top:12px">
+        <h3>溺水のメカニズム</h3>
+        <ul>
+          <li>水を吸い込む → 気道・肺が水で満たされる</li>
+          <li>ガス交換（酸素の取り込み・CO₂の排出）が不可能になる</li>
+          <li>血液の酸素濃度が急激に低下 → 脳・心臓が酸素不足</li>
+          <li>意識消失 → 呼吸停止 → 心停止（呼吸原性心停止）</li>
+        </ul>
+      </div>
+      <p style="margin-top:12px;font-size:13.5px">手当：水中から引き上げ → 意識・呼吸確認 → 119番・AED手配 → <strong>人工呼吸2回先行</strong> → CPR継続</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>💥 頸椎損傷（飛び込み・衝突事故）</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>原因：</strong>頭からの飛び込みや壁への衝突。首の骨の脱臼・骨折。</p>
+      <p><strong>⚠️ 手当：</strong>首が動かないよう固定する（頸椎損傷者の体位変換）。直ちに119番通報。無理に動かさない。</p>
+      <div class="alert danger" style="margin-top:10px"><div class="alert-icon">🔴</div><div>頸椎損傷が疑われる場合でも、心停止・呼吸停止があれば気道確保・CPRを優先する（気道確保時は頸部の過度な動きを避ける）。</div></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>😵 貧血（失神）</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>原因：</strong>脳への血流が一時的に低下。高温・長時間起立・急な立ち上がり・精神感動。</p>
+      <p><strong>症状：</strong>顔面蒼白・冷や汗・脈が弱く遅い・めまい・気を失う可能性。</p>
+      <p><strong>手当：</strong>水平位または足を高くして寝かせる（安静）。気道確保できる体位を保つ。衣類・体を締め付けるものを緩める。保温。吐き気があれば吐かせる。回復が遅い時は医療機関へ。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>😮‍💨 酸欠（水泳後の過換気）</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>原因：</strong>泳ぎすぎて脳への酸素が不足。水中運動は陸上より酸素消費が多い。</p>
+      <p><strong>症状：</strong>「ハァハァ」と呼吸しても楽にならない。息を止めているような感じ。</p>
+      <p><strong>手当：</strong>基本的に貧血と同じ対応。安静・保温。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>🌡️ 熱中症（プール監視員・利用者とも注意）</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>原因：</strong>高熱・多湿環境での体温調節障害。</p>
+      <p><strong>予防：</strong>水分補給・少量の塩分補給・帽子着用・換気・休養。</p>
+      <p><strong>重症（熱射病）の手当：</strong>涼しい場所に移動・冷水で全身を拭く・水枕で頭を冷やす・意識がない場合は回復体位→119番。</p>
+      <div class="alert danger" style="margin-top:10px"><div class="alert-icon">🔴</div><div>意識がない場合は直ちに119番通報。熱中症でも意識消失→心停止の可能性があるためCPRを確認。</div></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>🦵 足つり（こむら返り）</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>原因：</strong>水の冷たさ・急激な運動・筋肉疲労。ふくらはぎ・手足の指・太もも・腹筋。</p>
+      <p><strong>手当：</strong>収縮した筋肉を伸ばす。保温・安静。水中でつった場合は速やかにプールサイドへ引き上げる。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>🔥 熱傷（やけど）</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>手当：</strong>すぐに冷たい水・水道水を注いで痛みが取れるまで冷やす。衣服は脱がさずそのまま冷水をかける。水ぶくれはつぶさない。軟膏・油・消毒薬は塗らない。広範囲・顔・手の場合は119番。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>❄️ 寒冷じんましん</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>原因：</strong>冷水・冷気による皮膚の反応。</p>
+      <p><strong>手当：</strong>毛布等で全身を包んで保温。水泳中であれば直ちに水から上げて保温。</p>
+    </div>
+  </details>
+
+  <!-- 水泳特有の外傷・怪我（菜の花接骨院資料より） -->
+  <h3 class="sub-title" style="margin-top:28px">🏊 水泳で発生しやすい外傷・怪我（部位別）</h3>
+  <div class="alert info" style="margin-bottom:16px"><div class="alert-icon">ℹ️</div><div>水泳は関節への負担が少ないとされますが、繰り返し動作（オーバーユース）による怪我が多いスポーツです。早期発見・早期対処が重症化を防ぎます。</div></div>
+
+  <details>
+    <summary>💪 肩の怪我（水泳で最も多い）— スイマーズショルダー</summary>
+    <div class="det-body">
+      <div class="alert danger" style="margin-top:10px"><div class="alert-icon">🔴</div><div><strong>スイマーズショルダー（肩関節インピンジメント症候群・腱板炎）</strong>は水泳選手に最も頻繁に発生する怪我。</div></div>
+      <p style="margin-top:10px"><strong>症状：</strong>腕を上げる動作（プル動作）や特定の方向に動かすと痛みが強くなる。夜間痛を伴うこともある。</p>
+      <p><strong>原因：</strong>クロール・バタフライなど腕を頭上から回すストロークの繰り返しによる過度な負担（オーバーユース）。肩のインナーマッスル（腱板）や滑液包の炎症、不適切なフォーム、肩甲骨の動きの悪さ、体幹の不安定さなども影響。</p>
+      <p><strong>手当：</strong>安静・アイシング。炎症を抑える薬の使用。肩甲骨の安定化・インナーマッスル強化・フォーム改善のリハビリ。痛みが引かない場合は整形外科を受診。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>🦵 膝の怪我 — 平泳ぎ膝（内側側副靭帯炎・鵞足炎）</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>症状：</strong>膝の内側の痛み。特に平泳ぎのキック（膝を曲げて開き伸ばす動作）で痛みが強くなる。</p>
+      <p><strong>原因：</strong>平泳ぎのキック動作（膝を外側に開く外反ストレス）の繰り返しによる内側側副靭帯・鵞足部への過度な負担（オーバーユース）。</p>
+      <p><strong>手当：</strong>安静・アイシング。大腿内転筋・ハムストリングスの強化。キックフォームの見直し。痛みが引かない場合は整形外科を受診。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>🔩 腰の怪我 — 腰痛・腰椎捻挫・椎間板ヘルニア</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>症状：</strong>腰の重だるさ・張り・特定の動作での痛み。時に足への放散痛やしびれを伴うことも。</p>
+      <p><strong>原因：</strong>クロール・バタフライでの体幹のひねりや反り返しの繰り返し。平泳ぎのキック時の過度な腰の反りや体幹筋の不足。不適切なフォーム・柔軟性の低下も影響。</p>
+      <p><strong>手当：</strong>急性期は安静・アイシング。落ち着いたら温熱ケア・ストレッチ・体幹強化（腹筋・背筋）。神経症状（しびれ）を伴う場合は整形外科を受診。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>🧠 首の怪我 — 頸部痛・頸椎捻挫</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>症状：</strong>首の痛み・動かしにくさ。肩や腕への放散痛・しびれ。</p>
+      <p><strong>原因：</strong>クロールでの片側ばかりの息継ぎ（首のひねりすぎ）。バタフライでの頭部の過度な上げ下げ。フォームの悪さによる首の筋肉・関節への負担。</p>
+      <p><strong>手当：</strong>安静・アイシング（急性期）・温熱ケア（慢性期）・ストレッチ。しびれを伴う場合は整形外科を受診。フォームの見直しも重要。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>👂 耳の怪我 — 外耳炎（スイマーズイヤー）・外骨腫</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>外耳炎（スイマーズイヤー）</strong></p>
+      <p><strong>症状：</strong>耳の穴の痛み・かゆみ・耳だれ・耳の閉塞感。重症化すると発熱やリンパ節の腫れ。</p>
+      <p><strong>原因：</strong>水が耳に入り、耳の中の皮膚がふやけて細菌・真菌が繁殖。</p>
+      <p><strong>対処：</strong>耳鼻咽喉科を受診。点耳薬や内服薬で治療。<strong>予防：耳栓の使用、泳いだ後は耳をよく乾燥させる。</strong></p>
+      <div style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px">
+        <p><strong>外骨腫（サーファーズイヤー）</strong></p>
+        <p style="font-size:12.5px">冷たい水の刺激を長期間繰り返すことで外耳道に骨のコブができる。耳垢が詰まりやすくなり難聴・外耳炎を繰り返す。進行した場合は手術が必要なことも。<strong>耳栓が最も有効な予防策。</strong></p>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>🦵 足首・足の怪我 — 足関節捻挫・足底筋膜炎</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>足関節捻挫</strong></p>
+      <p style="font-size:12.5px"><strong>原因：</strong>ターンの際の不適切な足のつき方、プールサイドでの滑り、飛び込み時の衝撃。</p>
+      <p style="font-size:12.5px"><strong>手当：</strong>RICE処置（安静・冷却・圧迫・挙上）。痛みが引かない場合は医療機関を受診。</p>
+      <div style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px">
+        <p><strong>足底筋膜炎</strong></p>
+        <p style="font-size:12.5px"><strong>症状：</strong>足の裏（特にかかとや土踏まず）の痛み。朝起きて最初の一歩や運動開始時に痛みが強い。</p>
+        <p style="font-size:12.5px"><strong>原因：</strong>キック動作での足裏への繰り返し負荷、ターンの際の衝撃。</p>
+        <p style="font-size:12.5px"><strong>手当：</strong>安静・アイシング・ストレッチ・インソール。痛みが続く場合は医療機関を受診。</p>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>🧴 皮膚トラブル — 塩素による皮膚炎・水いぼ・水虫</summary>
+    <div class="det-body">
+      <p style="margin-top:10px"><strong>皮膚炎（乾燥肌・湿疹）</strong></p>
+      <p style="font-size:12.5px"><strong>原因：</strong>プールの消毒剤（塩素）による皮膚の刺激・皮脂の過剰除去・乾燥。</p>
+      <p style="font-size:12.5px"><strong>対処：</strong>泳いだ後はシャワーで塩素をしっかり洗い流し、保湿剤で皮膚を保護。症状がひどい場合は皮膚科を受診。</p>
+      <div style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px">
+        <p><strong>水いぼ・水虫・うおのめ・たこ</strong></p>
+        <p style="font-size:12.5px">プールサイドや更衣室での感染・摩擦が原因。<strong>プールサイドではサンダルを着用</strong>し皮膚を清潔に保つ。症状が出た場合は皮膚科を受診。</p>
+      </div>
+    </div>
+  </details>
+
+  <div class="guard" style="margin-top:20px">
+    <div class="guard-label">🛡️ 怪我予防のポイント</div>
+    ① <strong>十分なウォームアップ・クールダウン</strong>（肩・股関節・足首・全身）<br>
+    ② <strong>正しいフォームの習得</strong>（コーチの指導・定期的なフォームチェック）<br>
+    ③ <strong>体幹・肩周り筋力トレーニングと柔軟性向上</strong><br>
+    ④ <strong>耳栓・ゴーグル・キャップ</strong>の適切な使用<br>
+    ⑤ 痛みや違和感があれば<strong>無理せず中断し早めに対処</strong>
+  </div>
+</section>
+
+<!-- ===================== S7: 確認テスト ===================== -->
+<section id="s7" class="section">
+  <h2 class="sec-title">✅ 確認テスト</h2>
+  <p style="font-size:13px;color:#777;margin-bottom:20px">各選択肢をクリックして正解を確認してください。</p>
+
+  <div class="quiz-wrap">
+
+    <div class="quiz-item">
+      <div class="quiz-q">溺水による心停止（呼吸原性心停止）で、最初に優先すべき処置はどれか。</div>
+      <div class="quiz-opts">
+        <button class="q-opt" onclick="qa(this,false)">AEDを装着して電気ショックを行う</button>
+        <button class="q-opt" onclick="qa(this,false)">胸骨圧迫を30回行う</button>
+        <button class="q-opt" onclick="qa(this,true)">気道確保→人工呼吸2回を先行して行う</button>
+        <button class="q-opt" onclick="qa(this,false)">水が肺から出るよう腹部を強く押す</button>
+      </div>
+      <div class="quiz-ans">✅ 溺水は低酸素・窒息が原因なので、<strong>まず肺に酸素を届ける人工呼吸が最優先</strong>。その後、胸骨圧迫30回→人工呼吸2回のサイクルを繰り返す。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">AEDを装着する判断として最も正しいのはどれか。</div>
+      <div class="quiz-opts">
+        <button class="q-opt" onclick="qa(this,false)">意識はないが普通に呼吸をしている人</button>
+        <button class="q-opt" onclick="qa(this,true)">胸骨圧迫（心臓マッサージ）をしている（心停止の）人</button>
+        <button class="q-opt" onclick="qa(this,false)">けいれんを起こしているが意識はある人</button>
+        <button class="q-opt" onclick="qa(this,false)">脈はあるが意識を失っている人</button>
+      </div>
+      <div class="quiz-ans">✅ <strong>「胸骨圧迫をしている（心停止の）人」にAEDをつけるのが正解</strong>。心臓マッサージが不要な人にはAEDも不要。意識なし＋普段通りの呼吸なし＝心停止と判断。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">心停止の4種類のうち、AEDの電気ショックが有効なのはどれか。（2つ選択）</div>
+      <div class="quiz-opts">
+        <button class="q-opt" onclick="qa(this,true)">心室細動（VF）</button>
+        <button class="q-opt" onclick="qa(this,false)">無脈性電気活動（PEA）</button>
+        <button class="q-opt" onclick="qa(this,true)">無脈性心室頻拍（VT）</button>
+        <button class="q-opt" onclick="qa(this,false)">心静止（Asystole）</button>
+      </div>
+      <div class="quiz-ans">✅ AEDが有効なのは<strong>心室細動（VF）</strong>と<strong>無脈性心室頻拍（VT）</strong>の2種類のみ。PEAと心静止では「ショック不要」と判定される。溺水ではPEA・心静止の割合が多い。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">成人への胸骨圧迫の正しい速さ・深さはどれか。</div>
+      <div class="quiz-opts">
+        <button class="q-opt" onclick="qa(this,false)">速さ60回/分、深さ3cm以上</button>
+        <button class="q-opt" onclick="qa(this,false)">速さ80回/分、深さ4cm以上</button>
+        <button class="q-opt" onclick="qa(this,true)">速さ100〜120回/分、深さ5cm以上</button>
+        <button class="q-opt" onclick="qa(this,false)">速さ150回/分、深さ7cm以上</button>
+      </div>
+      <div class="quiz-ans">✅ 成人は<strong>100〜120回/分、5cm以上</strong>。圧迫と圧迫の間は胸が元に戻るまで完全に力を抜く。疲れたら交代して中断を最小にすること。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">死戦期呼吸（アゴーナル呼吸）について正しいのはどれか。</div>
+      <div class="quiz-opts">
+        <button class="q-opt" onclick="qa(this,false)">「呼吸がある」と判断してCPRを止めてよい</button>
+        <button class="q-opt" onclick="qa(this,false)">通常の呼吸と同じなので経過観察でよい</button>
+        <button class="q-opt" onclick="qa(this,true)">「普段通りの呼吸でない」と判断して心停止として対応する</button>
+        <button class="q-opt" onclick="qa(this,false)">死戦期呼吸は水難事故では起こらない</button>
+      </div>
+      <div class="quiz-ans">✅ 死戦期呼吸（しゃくりあげるような途切れ途切れの呼吸）は心停止直後の傷病者に見られる。<strong>「呼吸あり」と誤判断しないこと</strong>。心停止として対応する。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">プールでAEDを使用する際の注意点として正しくないものはどれか。</div>
+      <div class="quiz-opts">
+        <button class="q-opt" onclick="qa(this,false)">傷病者を水から完全に引き上げてから使用する</button>
+        <button class="q-opt" onclick="qa(this,false)">胸・体が濡れている場合はパッドを貼る前に拭く</button>
+        <button class="q-opt" onclick="qa(this,true)">AEDをつけたら人工呼吸は不要になる</button>
+        <button class="q-opt" onclick="qa(this,false)">AED解析中・ショック中は全員傷病者から離れる</button>
+      </div>
+      <div class="quiz-ans">✅ <strong>AEDを使用した後もCPR（胸骨圧迫と人工呼吸）は継続する</strong>。ショック後すぐCPRを再開するのが正しい対応。溺水では人工呼吸も引き続き行う。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">救急車の全国平均到着時間（令和5年・消防庁）はおよそどのくらいか。</div>
+      <div class="quiz-opts">
+        <button class="q-opt" onclick="qa(this,false)">約3〜4分</button>
+        <button class="q-opt" onclick="qa(this,false)">約5〜6分</button>
+        <button class="q-opt" onclick="qa(this,true)">約9分</button>
+        <button class="q-opt" onclick="qa(this,false)">約15分</button>
+      </div>
+      <div class="quiz-ans">✅ 令和5年（2023年）の全国平均は<strong>約9.4分</strong>（消防庁）。カーラーの救命曲線では3分で死亡率50%。この空白を埋めるのがバイスタンダー（居合わせた人）によるCPRとAED。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div style="display:inline-flex;align-items:center;gap:6px;background:#e65100;color:#fff;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:8px">🆕 2025年改訂問題</div>
+      <div class="quiz-q">乳児（1歳未満）への胸骨圧迫で、2025年に非推奨となった方法はどれか。</div>
+      <div class="quiz-opts">
+        <button class="q-opt" onclick="qa(this,false)">片手の手根部（手のひらのかかと）で圧迫する</button>
+        <button class="q-opt" onclick="qa(this,false)">両手の親指で胸を包み込むように圧迫する（胸郭包み込み法）</button>
+        <button class="q-opt" onclick="qa(this,true)">人差し指と中指の2本指で圧迫する</button>
+        <button class="q-opt" onclick="qa(this,false)">胸の厚さの1/3の深さまで圧迫する</button>
+      </div>
+      <div class="quiz-ans">✅ <strong>2本指（人差し指と中指）による圧迫は2025年に非推奨</strong>となりました。十分な深さ（胸の厚さ1/3）まで圧迫できないことが多いため。推奨は①片手の手根部、②両手の親指で包む胸郭包み込み法です。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div style="display:inline-flex;align-items:center;gap:6px;background:#e65100;color:#fff;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:8px">🆕 2025年改訂問題</div>
+      <div class="quiz-q">窒息（気道異物）に対する2025年改訂後の正しい対応の順序はどれか。</div>
+      <div class="quiz-opts">
+        <button class="q-opt" onclick="qa(this,false)">腹部突き上げ5回 → 背部叩打5回 の順番で行う</button>
+        <button class="q-opt" onclick="qa(this,true)">背部叩打5回 → 腹部突き上げ5回 の順番で繰り返す</button>
+        <button class="q-opt" onclick="qa(this,false)">腹部突き上げのみを繰り返す（背部叩打は不要）</button>
+        <button class="q-opt" onclick="qa(this,false)">まず指を口に入れて異物を掻き出してから叩打する</button>
+      </div>
+      <div class="quiz-ans">✅ 2025年改訂では<strong>「背部叩打5回を先に行い、その後腹部突き上げ5回」</strong>を繰り返すことが明確化。背部叩打の方が成功率が高く損傷が少ないデータに基づきます。意識がなくなったらCPRを開始。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div style="display:inline-flex;align-items:center;gap:6px;background:#e65100;color:#fff;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:8px">🆕 2025年改訂問題</div>
+      <div class="quiz-q">女性にAEDを使用する際のパッドの貼り方として、2025年の改訂で妥当とされた方法はどれか。</div>
+      <div class="quiz-opts">
+        <button class="q-opt" onclick="qa(this,false)">必ず胸部を完全に露出させてからパッドを貼る</button>
+        <button class="q-opt" onclick="qa(this,false)">女性にはAEDを使用してはいけない</button>
+        <button class="q-opt" onclick="qa(this,true)">ブラジャーを外さず、ずらしてパッドを貼る</button>
+        <button class="q-opt" onclick="qa(this,false)">ブラジャーの上からそのままパッドを貼る</button>
+      </div>
+      <div class="quiz-ans">✅ 2025年改訂では<strong>「ブラジャーを外さず、ずらしてパッドを貼る」</strong>ことが妥当とされました。女性への除細動実施率が低いというデータを受けた改訂です。ワイヤー入りブラジャーはパッド直下からずらすことに注意。</div>
+    </div>
+
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<button id="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<script>
+function show(id, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function qa(el, correct){
+  const opts = el.closest('.quiz-opts').querySelectorAll('.q-opt');
+  opts.forEach(o=>{o.classList.remove('correct','wrong');o.disabled=true;o.style.cursor='default'});
+  el.classList.add(correct?'correct':'wrong');
+  const ans=el.closest('.quiz-item').querySelector('.quiz-ans');
+  ans.classList.add('show');
+  if(!correct){opts.forEach(o=>{if(o.onclick && !o.disabled){}});}
+}
+
+const fab=document.getElementById('fab');
+fab.style.display='flex';fab.style.display='none';
+window.addEventListener('scroll',()=>{
+  fab.style.display=window.scrollY>200?'flex':'none';
+});
+
+// サバイバルバーのアニメーション
+window.addEventListener('load',()=>{
+  const fills=document.querySelectorAll('.s-fill');
+  fills.forEach(f=>{
+    const w=f.style.width;
+    f.style.width='0';
+    setTimeout(()=>{f.style.width=w;},300);
+  });
+});
+</script>
+</body>
+</html>
